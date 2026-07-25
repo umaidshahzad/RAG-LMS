@@ -208,9 +208,6 @@ This application implements **Retrieval-Augmented Generation (RAG)**, allowing t
 
 ---
 
-# 📸 Preview
-
-> Add screenshots or a demo GIF here once your frontend is complete.
 
 ---
 
