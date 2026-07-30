@@ -1,218 +1,130 @@
-# 🎓 AI-Powered RAG Study Assistant
+<div align="center">
+  <h1>🎓 AI-Powered RAG Study Assistant</h1>
+  <p><em>An intelligent Retrieval-Augmented Generation (RAG) Learning Management System that transforms static PDFs into an interactive study companion.</em></p>
 
-An intelligent **Retrieval-Augmented Generation (RAG)** Learning Management System that transforms static PDF documents into an interactive AI-powered study companion.
-
-Upload educational PDFs, ask context-aware questions, generate summaries, flashcards, MCQs, lecture slides, and much more, all powered by **Google Gemini** and **MongoDB Atlas Vector Search**.
-
----
-
-# ✨ Features
-
-### 📄 Smart PDF Processing
-
-* Upload PDF documents up to **10MB**
-* Automatic text extraction using **pdf-parse**
-* Intelligent chunking with overlapping context
-* Automatic embedding generation
-* Vector storage inside MongoDB Atlas
+  <!-- Shields.io badges -->
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+  <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" />
+</div>
 
 ---
 
-### 🤖 AI Chat Assistant
+## ✨ Overview
 
-* Context-aware conversations
-* Answers generated strictly from uploaded documents
-* No hallucinated responses
-* Conversation history for every document
-* Fast semantic retrieval using Vector Search
+The **AI-Powered RAG Study Assistant** is a cutting-edge Learning Management System designed to make studying more efficient and interactive. By leveraging the power of **Google Gemini** and **MongoDB Atlas Vector Search**, this application enables users to upload educational PDF documents and instantly transform them into an AI study companion.
 
----
+Unlike traditional chatbots that may hallucinate information, our system uses a **Retrieval-Augmented Generation (RAG)** pipeline. It extracts context directly from your uploaded documents to provide highly accurate, context-aware answers. You can ask questions, generate summaries, create flashcards, build multiple-choice quizzes, and even produce structured lecture slides.
 
-### 📚 AI Study Suite
+## 🛠️ Tech Stack
 
-Generate learning resources instantly from any uploaded document.
+### Frontend
+- **React (Vite)**: Fast, modern UI development.
+- **React Router**: Client-side routing for seamless navigation.
+- **Axios**: Handling HTTP requests to the backend API.
+- **Context API**: Global state management.
 
-📝 **Smart Summaries**
+### Backend
+- **Node.js & Express.js**: Robust and scalable server environment and API routing.
+- **pdf-parse & multer**: Handling PDF file uploads and extracting text.
+- **JWT & bcrypt**: Secure user authentication, password hashing, and session management via cookies.
 
-* Key concepts
-* Bullet-point notes
-* Easy revision material
+### Database & AI
+- **MongoDB Atlas**: Cloud database for structured data storage.
+- **MongoDB Atlas Vector Search**: Fast semantic retrieval for RAG.
+- **Google Gemini & Embeddings**: Context-based AI response generation and creating vector embeddings.
 
-✏️ **MCQ Generator**
+## 🌟 Key Features
 
-* Automatically generated quizzes
-* Four options per question
-* Correct answers included
+* **📄 Smart PDF Processing**: Upload PDFs (up to 10MB) with automatic text extraction, overlapping chunking, and embedding generation.
+* **🤖 AI Chat Assistant**: Have context-aware conversations strictly based on your documents without hallucinated responses.
+* **📝 Smart Summaries**: Generate key concepts and bullet-point notes for quick revision.
+* **✏️ MCQ Generator**: Automatically generate four-option quizzes complete with correct answers.
+* **🎴 Flashcards**: Produce Question & Answer cards for vocabulary and concept learning.
+* **📊 Lecture Slides**: Create AI-generated presentation structures with speaker narration scripts.
+* **🔐 Secure Authentication**: Full JWT-based authentication with HTTP cookies and secure password hashing.
 
-🎴 **Flashcards**
-
-* Question & Answer cards
-* Concept revision
-* Vocabulary learning
-
-📊 **Lecture Slides**
-
-* AI-generated presentation
-* Structured slide content
-* Speaker narration script
-
----
-
-# 🧠 RAG Pipeline
+## 📂 Folder Structure
 
 ```text
-PDF Upload
-     │
-     ▼
-Extract Text
-     │
-     ▼
-Chunk Text (1000 chars + overlap)
-     │
-     ▼
-Generate Gemini Embeddings
-     │
-     ▼
-Store in MongoDB Atlas Vector Database
-     │
-     ▼
-User Asks Question
-     │
-     ▼
-Generate Query Embedding
-     │
-     ▼
-Vector Similarity Search
-     │
-     ▼
-Retrieve Top Relevant Chunks
-     │
-     ▼
-Gemini Flash
-     │
-     ▼
-Context-Based AI Response
+RAG/
+├── RAG BACKEND/                # Node.js + Express Backend
+│   ├── api/                    # API integrations
+│   ├── auth/                   # Authentication logic
+│   ├── config/                 # Configurations (DB, etc.)
+│   ├── controllers/            # Request handlers
+│   ├── middlewares/            # Custom express middlewares
+│   ├── models/                 # MongoDB schemas
+│   ├── routes/                 # API route definitions
+│   ├── server.js               # Entry point
+│   └── package.json            # Backend dependencies
+├── RAG FRONTEND/               # React + Vite Frontend
+│   ├── public/                 # Static assets
+│   ├── src/                    # Source code
+│   │   ├── assets/             # Images, icons, etc.
+│   │   ├── components/         # Reusable UI components
+│   │   ├── context/            # React Context providers
+│   │   ├── layouts/            # Page layouts
+│   │   ├── pages/              # Application views
+│   │   ├── routes/             # App routing logic
+│   │   ├── services/           # API call functions
+│   │   ├── App.jsx             # Main React component
+│   │   └── main.jsx            # React entry point
+│   ├── package.json            # Frontend dependencies
+│   └── vite.config.js          # Vite configuration
+└── README.md                   # Project documentation
 ```
 
----
+## 🚀 Getting Started
 
-# 🚀 Technology Stack
+Follow these step-by-step instructions to set up the project locally.
 
-### 💻 Frontend
+### 1. Clone the Repository
+```bash
+git clone <your-repo-url>
+cd RAG
+```
 
-* ⚛️ React (Vite)
-* 🌐 React Router
-* 📡 Axios
-* 🎨 Raw CSS
-* 🔐 Context API
+### 2. Backend Setup
+Navigate to the backend directory and install dependencies:
+```bash
+cd "RAG BACKEND"
+npm install
+```
 
-### ⚙️ Backend
+Create a `.env` file in the `RAG BACKEND` directory and configure your environment variables:
+```env
+PORT=5000
+MONGODB_URI=<your-mongodb-atlas-connection-string>
+GEMINI_API_KEY=<your-google-gemini-api-key>
+JWT_SECRET=<your-jwt-secret>
+```
 
-* 🟢 Node.js
-* 🚂 Express.js
-* 🍃 MongoDB Atlas
-* 🔎 MongoDB Atlas Vector Search
-* 📄 pdf-parse
-* 📂 Multer
-* 🔑 JWT Authentication
-* 🍪 Cookie Parser
-* 🔒 BCrypt
+Start the backend development server:
+```bash
+npm run dev
+```
 
-### 🤖 AI
+### 3. Frontend Setup
+Open a new terminal, navigate to the frontend directory, and install dependencies:
+```bash
+cd "RAG FRONTEND"
+npm install
+```
 
-* Google Gemini Flash
-* Gemini Embedding Model
-* Retrieval-Augmented Generation (RAG)
+Start the frontend development server:
+```bash
+npm run dev
+```
 
----
-
-# 🔐 Authentication
-
-* Secure JWT Authentication
-* HTTP Cookies
-* Password Hashing with BCrypt
-* Protected API Routes
-* User Session Isolation
-
----
-
-# 📡 REST API
-
-### Authentication
-
-* Register
-* Login
-* Logout
-
-### Document Management
-
-* Upload PDF
-* View Documents
-* Delete Documents
-
-### AI Chat
-
-* Context-Based Q&A
-* Conversation History
-
-### AI Study Tools
-
-* Summary Generator
-* MCQ Generator
-* Flashcard Generator
-* Lecture Slide Generator
+### 4. Access the App
+Open your browser and navigate to the local server URL provided by Vite (usually `http://localhost:5173`).
 
 ---
 
-# 🎯 Highlights
-
-* 🚀 Full-Stack MERN Application
-* 🤖 Production-style RAG Architecture
-* 📚 AI Learning Assistant
-* 🔍 Semantic Vector Search
-* 📄 Automatic PDF Processing
-* 💬 Persistent Chat History
-* 🎴 AI Flashcards
-* ✏️ AI MCQs
-* 📊 AI Presentation Generator
-* 🔐 Secure Authentication
-* 🎨 Modern Responsive UI
-* ⚡ Fast Document Retrieval
-
----
-
-# 💡 How It Works
-
-1. Upload your study PDF.
-2. The server extracts and chunks the text.
-3. Gemini generates vector embeddings.
-4. Embeddings are stored in MongoDB Atlas.
-5. Ask questions in natural language.
-6. Vector Search retrieves the most relevant chunks.
-7. Gemini generates responses using only retrieved context.
-8. Generate summaries, flashcards, MCQs, and lecture slides instantly.
-
----
-
-# 🌟 Why This Project?
-
-Traditional chatbots rely only on the model's knowledge, which can produce incorrect or fabricated answers.
-
-This application implements **Retrieval-Augmented Generation (RAG)**, allowing the AI to retrieve relevant information directly from uploaded documents before generating a response. This approach provides:
-
-* ✅ Higher factual accuracy
-* ✅ Context-aware answers
-* ✅ Reduced hallucinations
-* ✅ Personalized learning experience
-* ✅ AI-powered study material generation
-
----
-
-
----
-
-# 👨‍💻 Developer
-
-**Umaid Shahzad**
-
-Computer Science Student • MERN Stack Developer • AI & RAG Enthusiast
+<div align="center">
+  <p>Built with ❤️ by Umaid Shahzad</p>
+</div>
